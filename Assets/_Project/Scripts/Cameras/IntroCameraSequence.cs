@@ -1,23 +1,39 @@
-
-using Unity.Cinemachine;
+using System.Collections;
 using UnityEngine;
 
 public class IntroCameraSequence : MonoBehaviour
 {
-    public CinemachineVirtualCamera introCam;
-    public CinemachineVirtualCamera followCam;
-    public float introDuration = 4f;
+    [Header("Kameraların GameObject'lerini Sürükle")]
+    public GameObject introCam;
+    public GameObject followCam;
 
-    void Start()
+    [Header("Havada Kalma Süresi (Saniye)")]
+    public float introDuration = 2f;
+
+    private void Start()
     {
-        introCam.Priority = 20;
-        followCam.Priority = 10;
-        Invoke(nameof(SwitchToFollowCam), introDuration);
+        if (introCam == null || followCam == null)
+        {
+            Debug.LogWarning("[IntroCameraSequence] Kameralar atanmamış!");
+            return;
+        }
+
+        // Başlangıçta ikisini de aç
+        introCam.SetActive(true);
+        followCam.SetActive(true);
+
+        StartCoroutine(StartTransition());
     }
 
-    void SwitchToFollowCam()
+    private IEnumerator StartTransition()
     {
-        followCam.Priority = 20;
-        introCam.Priority = 10;
+        // Belirlenen süre kadar havada bekle
+        yield return new WaitForSeconds(introDuration);
+
+        // Intro kamerasını kapatıyoruz -> Cinemachine Brain otomatik olarak FollowCam'e süzülerek geçer
+        if (introCam != null)
+        {
+            introCam.SetActive(false);
+        }
     }
 }

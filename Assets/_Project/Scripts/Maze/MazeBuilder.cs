@@ -10,7 +10,7 @@ public class MazeBuilder : MonoBehaviour
     /// Kişi 2 ve Kişi 3 abone olurken bu metodu kullanmalı.
     /// Labirent zaten üretilmişse geri çağırma anında bir kez çalışır,
     /// üretilmemişse ilk üretimde ve sonraki her yeniden üretimde çalışır.
-    /// </summary>
+    /// </summary>F
     public void SubscribeAndSyncNow(System.Action<MazeGridData> callback)
     {
         if (callback == null) return;

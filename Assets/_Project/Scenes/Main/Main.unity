@@ -1226,53 +1226,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 553429331}
   m_CullTransparentMesh: 1
---- !u!1 &577393911
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 577393913}
-  - component: {fileID: 577393912}
-  m_Layer: 0
-  m_Name: IntroCameraSequence
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &577393912
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 577393911}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cdae88ed7f68a8541b030119e32dccb6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IntroCameraSequence
-  introCam: {fileID: 250967057}
-  followCam: {fileID: 2131507754}
-  introDuration: 0.2
---- !u!4 &577393913
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 577393911}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 53.74636, y: -179.23454, z: 121.22858}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &633811233
 GameObject:
   m_ObjectHideFlags: 0
@@ -2895,6 +2848,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3559260989899179188, guid: 401635aaa49ec774ca52e43f76acb54b, type: 3}
+      propertyPath: Priority.m_Value
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3559260989899179188, guid: 401635aaa49ec774ca52e43f76acb54b, type: 3}
       propertyPath: m_Lens.NearClipPlane
       value: 0.5
       objectReference: {fileID: 0}
@@ -3791,6 +3748,53 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1420985417}
   m_CullTransparentMesh: 1
+--- !u!1 &1510062058
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1510062060}
+  - component: {fileID: 1510062059}
+  m_Layer: 0
+  m_Name: IntroCameraSequence
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1510062059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1510062058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdae88ed7f68a8541b030119e32dccb6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IntroCameraSequence
+  introCam: {fileID: 250967056}
+  followCam: {fileID: 2131507749}
+  introDuration: 1
+--- !u!4 &1510062060
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1510062058}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 30.24959, y: 114.46602, z: 32.36291}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1544884417
 GameObject:
   m_ObjectHideFlags: 0
@@ -4200,7 +4204,7 @@ MonoBehaviour:
     wallMaterial: {fileID: 2100000, guid: 171d305832c1ff8439b29868a108e89f, type: 2}
     floorMaterial: {fileID: 2100000, guid: 01a6717046987e34aae97b1a7292e32e, type: 2}
     fogColor: {r: 0.3735848, g: 0.3735848, b: 0.3735848, a: 0}
-  firstThemeChancePercent: 100
+  firstThemeChancePercent: 33
   mazeBuilder: {fileID: 890551591}
 --- !u!4 &1589561532
 Transform:
@@ -5184,9 +5188,9 @@ SceneRoots:
   - {fileID: 1101341628}
   - {fileID: 988205309}
   - {fileID: 243967648}
-  - {fileID: 577393913}
   - {fileID: 1589561532}
   - {fileID: 64962869}
   - {fileID: 1378350795}
   - {fileID: 692221725}
   - {fileID: 760002082}
+  - {fileID: 1510062060}
